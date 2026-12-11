@@ -193,6 +193,7 @@ html, body {
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
+  pointer-events: none;
   width: min(760px, calc(100vw - 28px));
   padding: 11px 18px;
   border-radius: 22px;
@@ -224,6 +225,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  pointer-events: auto;
   gap: 7px;
   font-family: var(--font-ui);
   font-size: 12px;
@@ -445,6 +447,8 @@ html, body {
     border-radius: 16px;
   }
   #hudText {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2341,7 +2345,7 @@ html, body {
     const fov = isPortrait ? Math.min(W * 1.16, H * 0.70) : Math.min(W, H) * 0.88;
     const dist = 650;
     const scale = fov / (dist - rz);
-    const centerY = isPortrait ? H * 0.49 : H * 0.54;
+    const centerY = groundY - 215 * fov / dist;
     return { x: W * 0.5 + rx * scale, y: centerY - y * scale, z: rz, scale };
   }
 
